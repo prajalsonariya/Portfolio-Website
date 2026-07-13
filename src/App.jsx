@@ -5,7 +5,6 @@ import Lenis from '@studio-freight/lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navbar from './components/Navbar';
-import Cursor from './components/Cursor';
 import AudioPlayer from './components/AudioPlayer';
 import { FaInstagram, FaYoutube, FaSpotify } from 'react-icons/fa';
 import { SiApplemusic } from 'react-icons/si';
@@ -258,7 +257,6 @@ function App() {
     <>
       <Analytics />
       <SpeedInsights />
-      <Cursor />
       <Navbar />
       <div className="scroll-progress" id="scroll-progress" />
 

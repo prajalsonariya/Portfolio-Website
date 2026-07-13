@@ -24,16 +24,6 @@ html {
   scroll-behavior: auto; /* Lenis handles this */
 }
 
-/* ─── Global Cursor Behavior ─── */
-@media (hover: hover) and (pointer: fine) {
-  body {
-    cursor: none;
-  }
-  *, *::before, *::after {
-    cursor: none !important;
-  }
-}
-
 body {
   font-family: var(--font-main);
   background: var(--bg-light);

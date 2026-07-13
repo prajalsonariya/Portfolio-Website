@@ -267,7 +267,6 @@
   border-radius: 2px;
   position: relative;
   margin-bottom: 8px;
-  cursor: none;
 }
 
 .player-progress__fill {
@@ -358,7 +357,7 @@
   background: rgba(255,255,255,0.2);
   border-radius: 2px;
   outline: none;
-  cursor: none;
+  cursor: pointer;
 }
 
 .volume-slider::-webkit-slider-thumb {
@@ -367,7 +366,7 @@
   height: 10px;
   border-radius: 50%;
   background: #ffffff;
-  cursor: none;
+  cursor: pointer;
   transition: transform 0.2s ease;
 }
 
@@ -413,7 +412,6 @@
 
   transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
               transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-  cursor: none;
 }
 
 .mini-player--visible {
