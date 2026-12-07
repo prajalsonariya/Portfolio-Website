@@ -1,0 +1,275 @@
+/* ==========================================================================
+   CHAPTER II — THE TECHNOLOGIST (35/65 Architectural Blueprint Split)
+   Pure Monochrome Obsidian · Zero Neon
+   ========================================================================== */
+
+.world-tech {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+}
+
+.world-tech::before,
+.world-tech::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 120px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.world-tech::before {
+  top: 0;
+  background: linear-gradient(to bottom, var(--mind-bg, #0b0c0e) 0%, transparent 100%);
+}
+
+.world-tech::after {
+  bottom: 0;
+  background: linear-gradient(to top, var(--mind-bg, #0b0c0e) 0%, transparent 100%);
+}
+
+.world-tech__grid {
+  width: 100%;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(280px, 35%) 1fr;
+}
+
+/* ─── Left Rail (35%) ─── */
+.tech-rail {
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  padding: clamp(5rem, 10vh, 7rem) clamp(1.5rem, 3.5vw, 3.5rem) 3.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+.tech-rail__top {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.tech-rail__heading {
+  font-family: 'DM Mono', monospace;
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.tech-rail__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  margin: 3rem 0;
+}
+
+.tech-rail__btn {
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: baseline;
+  gap: 1.2rem;
+  padding: 0.5rem 0;
+  text-align: left;
+  font-family: 'DM Mono', monospace;
+  opacity: 0.3;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  outline: none;
+}
+
+.tech-rail__btn:hover {
+  opacity: 0.72;
+}
+
+.tech-rail__btn.is-active {
+  opacity: 1;
+  transform: translateX(6px);
+}
+
+.rail-idx {
+  font-size: 0.72rem;
+  opacity: 0.5;
+}
+
+.rail-name {
+  font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+  letter-spacing: -0.02em;
+}
+
+.tech-rail__foot {
+  display: flex;
+  gap: 1.4rem;
+}
+
+/* ─── Right Coordinate Stage (65%) ─── */
+.tech-stage {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(5rem, 10vh, 7rem) clamp(1.8rem, 5vw, 5.5rem);
+  box-sizing: border-box;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.tech-crosshair {
+  position: absolute;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.06);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.tech-stage:hover .tech-crosshair {
+  opacity: 1;
+}
+
+.tech-crosshair--h {
+  left: 0;
+  right: 0;
+  height: 1px;
+  top: var(--cy, 50%);
+}
+
+.tech-crosshair--v {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  left: var(--cx, 50%);
+}
+
+.tech-stage__inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+
+.tech-stage__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  opacity: 0.45;
+  text-transform: uppercase;
+}
+
+.tech-stage__title {
+  font-family: 'DM Mono', monospace;
+  font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin: 0;
+}
+
+.tech-stage__blueprint {
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(11, 12, 14, 0.7);
+  padding: 1.2rem;
+}
+
+.blueprint-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.tech-stage__specs {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tech-spec-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.76rem;
+}
+
+.spec-k {
+  opacity: 0.4;
+  letter-spacing: 0.12em;
+}
+
+.spec-v {
+  opacity: 0.92;
+}
+
+.tech-stage__actions {
+  display: flex;
+  gap: 0.9rem;
+  margin-top: 0.4rem;
+}
+
+.tech-action {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.65rem 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: all 0.2s ease;
+}
+
+.tech-action:hover {
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.tech-action--solid {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #0b0c0e;
+  font-weight: 500;
+}
+
+.tech-action--solid:hover {
+  background: #e2e2e2;
+  border-color: #e2e2e2;
+}
+
+@media (max-width: 1023px) {
+  .tech-rail__top {
+    display: none;
+  }
+  .tech-rail {
+    padding-top: 5.5rem;
+  }
+  .tech-rail__nav {
+    margin: 0.5rem 0 1.5rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .world-tech__grid {
+    grid-template-columns: 1fr;
+  }
+  .tech-rail {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 2rem;
+  }
+}

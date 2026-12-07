@@ -1,0 +1,203 @@
+/* ═══════════════════════════════════════════════════════════════════
+   2D FLAT PALETTE LAB MODAL
+   Clean Swiss modal with live color tokens.
+═══════════════════════════════════════════════════════════════════ */
+
+.palette-lab-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  padding: 20px;
+}
+
+.palette-lab {
+  width: 100%;
+  max-width: 580px;
+  background: #0f1216;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ede9e3;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  border-radius: 0;
+}
+
+.palette-lab__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 14px;
+}
+
+.lab-eyebrow {
+  display: block;
+  font-family: var(--font-mono, 'DM Mono', monospace);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  color: #00e599;
+  text-transform: uppercase;
+}
+
+.lab-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.lab-close-btn {
+  font-size: 1.6rem;
+  color: #8f9ba3;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  line-height: 1;
+}
+
+.lab-close-btn:hover {
+  color: #ffffff;
+}
+
+.lab-desc {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #8f9ba3;
+}
+
+.lab-section-title {
+  display: block;
+  font-family: var(--font-mono, 'DM Mono', monospace);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  color: #8f9ba3;
+  margin-bottom: 10px;
+}
+
+/* ─── Presets ─── */
+.presets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.preset-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ede9e3;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 0;
+  transition: all 0.2s ease;
+}
+
+.preset-btn:hover {
+  border-color: #ffffff;
+}
+
+.preset-swatches {
+  display: flex;
+  height: 12px;
+  width: 100%;
+}
+
+.preset-swatches span {
+  flex: 1;
+}
+
+.preset-name {
+  font-family: var(--font-mono, 'DM Mono', monospace);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+}
+
+/* ─── Pickers ─── */
+.pickers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+}
+
+.color-picker-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.color-key {
+  font-family: var(--font-mono, 'DM Mono', monospace);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  color: #8f9ba3;
+}
+
+.color-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.color-input-wrap input[type='color'] {
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  border-radius: 0;
+}
+
+.color-hex-input {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ede9e3;
+  font-family: var(--font-mono, 'DM Mono', monospace);
+  font-size: 0.72rem;
+  padding: 4px 6px;
+  border-radius: 0;
+}
+
+/* ─── Footer ─── */
+.lab-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 14px;
+}
+
+.lab-copy-btn {
+  padding: 10px 18px;
+  background: #ede9e3;
+  color: #000000;
+  font-family: var(--font-mono, 'DM Mono', monospace);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  border-radius: 0;
+  transition: opacity 0.2s ease;
+}
+
+.lab-copy-btn:hover {
+  opacity: 0.85;
+}
+
+.lab-hint {
+  font-family: var(--font-mono, 'DM Mono', monospace);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  color: #6e7984;
+}

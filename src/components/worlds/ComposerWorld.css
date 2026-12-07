@@ -1,0 +1,836 @@
+/* ==========================================================================
+   CHAPTER I — THE COMPOSER
+   Vision Pro 3D Spatial Library × D3 Smoked Anisotropic Frosted Glass
+   Strict GPU Blur Budget for 120-200Hz Desktop & 60-120Hz Mobile
+   ========================================================================== */
+
+.vp-composer {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5.25rem 1rem 3rem;
+  box-sizing: border-box;
+  overflow: hidden;
+  user-select: none;
+}
+
+@media (min-width: 768px) {
+  .vp-composer {
+    padding: 5.5rem 2.5rem 3.5rem;
+  }
+}
+
+/* Single Cached VRAM Ambient Aura (Stacked Opacity Cross-Fade — Zero Black Flash) */
+.vp-composer__aura {
+  position: absolute;
+  inset: 0;
+  filter: blur(48px);
+  transform: translate3d(0, 0, 0) scale(1.25);
+  will-change: transform;
+  contain: strict;
+  opacity: 0.46;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.vp-composer__aura-layer {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 0.85s ease-in-out;
+  will-change: opacity;
+}
+
+.vp-composer__aura-layer.is-active {
+  opacity: 1;
+}
+
+/* Seamless Top & Bottom Edge Feathering */
+.vp-composer__vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    var(--mind-bg, #080809) 0%,
+    rgba(8, 8, 9, 0.28) 16%,
+    rgba(8, 8, 9, 0.32) 84%,
+    var(--mind-bg, #080809) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.vp-composer__inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* ─── Desktop Chapter Header (Mobile uses top-left Book-Chapter Lockup) ─── */
+.vp-composer__head {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .vp-composer__head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.85rem;
+    align-self: flex-start;
+  }
+}
+
+.vp-roman {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  opacity: 0.42;
+}
+
+.vp-heading {
+  font-family: 'Roxborough CF', Georgia, serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+  letter-spacing: -0.02em;
+  margin: 0;
+  line-height: 1;
+}
+
+/* ==========================================================================
+   D3 SMOKED ANISOTROPIC FROSTED GLASS MATERIAL
+   (Directional 135deg Specular Rim + Smoky Diffusion + Inner Bevel)
+   ========================================================================== */
+.d3-glass-card::before,
+.d3-glass-capsule::before,
+.d3-glass-studio::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.46) 0%,
+    rgba(255, 255, 255, 0.1) 36%,
+    rgba(255, 255, 255, 0.04) 68%,
+    rgba(255, 255, 255, 0.32) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* ==========================================================================
+   STATE 1: VISION PRO 3D SPATIAL LIBRARY
+   ========================================================================== */
+.vp-library {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.vp-carousel {
+  position: relative;
+  width: 100%;
+  height: clamp(380px, 56vh, 490px);
+  perspective: 1400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.vp-carousel.is-grabbing,
+.vp-carousel.is-grabbing .vp-card {
+  cursor: grabbing;
+}
+
+/* Base 3D Card (1 : 1.14 Subtle Portrait — Full 1:1 Uncropped Cover + Seamless 50/50 Glass Bar) */
+.vp-card {
+  position: absolute;
+  width: min(74vw, 310px);
+  aspect-ratio: 1 / 1.14;
+  border-radius: 26px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #101012;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.32),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.14),
+    0 34px 80px -18px rgba(0, 0, 0, 0.78);
+  will-change: transform, opacity;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (min-width: 768px) {
+  .vp-card {
+    width: 360px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .vp-card {
+    width: 390px;
+  }
+}
+
+/* Center Focused Card */
+.vp-card.is-center {
+  z-index: 5;
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.vp-card.is-center:hover {
+  transform: translate3d(0, -4px, 0) scale(1.012);
+}
+
+/* Side Fanned Cards (100% opaque so behind-cards NEVER bleed through; dimmed via .vp-card__dim) */
+.vp-card.is-side {
+  z-index: 2;
+  opacity: 1;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.vp-card.is-side:hover .vp-card__dim {
+  opacity: 0.55;
+}
+
+.vp-card__dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 7, 10, var(--card-dim, 0));
+  pointer-events: none;
+  z-index: 5;
+  transition: opacity 0.25s ease;
+}
+
+.vp-card.is-left {
+  transform: translate3d(-52%, 0, -140px) rotateY(22deg) scale(0.84);
+}
+
+.vp-card.is-right {
+  transform: translate3d(52%, 0, -140px) rotateY(-22deg) scale(0.84);
+}
+
+@media (min-width: 768px) {
+  .vp-card.is-left {
+    transform: translate3d(-68%, 0, -150px) rotateY(20deg) scale(0.84);
+  }
+  .vp-card.is-right {
+    transform: translate3d(68%, 0, -150px) rotateY(-20deg) scale(0.84);
+  }
+}
+
+/* Card Cover Artwork (Exact 1:1 Square — Zero Cropping) */
+.vp-card__art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #101012;
+}
+
+.vp-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.vp-card__expand-pill {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(12, 12, 14, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ede9e3;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.82;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.vp-card.is-center:hover .vp-card__expand-pill {
+  opacity: 1;
+  background: rgba(12, 12, 14, 0.8);
+}
+
+/* Starry Night Smoked Frosted-Glass Bottom Bar
+   Exact 50/50 split: top 50% overlaps bottom 14% of square cover art,
+   bottom 50% extends seamlessly below using mirror-blurred continuation (0ms GPU blur) */
+.vp-card__glass-overlay {
+  position: absolute;
+  top: 75.44%;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.vp-card__blur-bg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 407.17%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.vp-card__glass-tint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(16, 15, 18, 0.32) 0%,
+    rgba(14, 13, 16, 0.46) 100%
+  );
+  pointer-events: none;
+}
+
+.vp-card__glass-content {
+  position: relative;
+  z-index: 2;
+  padding: 0.65rem 1.25rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4);
+}
+
+.vp-card__title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.vp-card__title {
+  font-family: 'Roxborough CF', Georgia, serif;
+  font-size: clamp(1.3rem, 2vw, 1.55rem);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  margin: 0;
+  color: #ffffff;
+}
+
+.vp-card__year {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.vp-card__sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.82);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ─── Floating Bottom D3 Smoked-Glass Capsule (Starry Night Reference) ─── */
+.vp-capsule {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.55rem;
+  border-radius: 999px;
+  background: linear-gradient(
+    135deg,
+    rgba(38, 34, 32, 0.58) 0%,
+    rgba(18, 17, 18, 0.72) 100%
+  );
+  backdrop-filter: blur(32px) saturate(165%) brightness(0.9);
+  -webkit-backdrop-filter: blur(32px) saturate(165%) brightness(0.9);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.26),
+    inset 0 -8px 20px rgba(0, 0, 0, 0.32),
+    0 20px 50px -10px rgba(0, 0, 0, 0.68);
+  max-width: min(92vw, 400px);
+}
+
+.vp-capsule__nav {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ede9e3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.vp-capsule__nav:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: scale(1.06);
+}
+
+.vp-capsule__center {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  cursor: pointer;
+  padding: 0 0.25rem;
+  min-width: 0;
+  flex: 1;
+  outline: none;
+}
+
+.vp-capsule__thumb {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  flex-shrink: 0;
+}
+
+.vp-capsule__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.vp-capsule__title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vp-capsule__spec {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  opacity: 0.52;
+  white-space: nowrap;
+}
+
+.vp-capsule__play {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.vp-capsule__play:hover,
+.vp-capsule__play.is-playing {
+  background: #ede9e3;
+  border-color: #ede9e3;
+  color: #080809;
+}
+
+/* Minimal Pagination Dots */
+.vp-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: -0.45rem;
+}
+
+.vp-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(237, 233, 227, 0.24);
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.vp-dot.is-active {
+  width: 18px;
+  background: rgba(237, 233, 227, 0.82);
+}
+
+/* ==========================================================================
+   STATE 2: EXPANDED D3 SMOKED-GLASS STUDIO & 2-BAR LIVING SCORE
+   ========================================================================== */
+.vp-studio {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  border-radius: 28px;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  box-sizing: border-box;
+  background: linear-gradient(
+    135deg,
+    rgba(36, 33, 31, 0.56) 0%,
+    rgba(14, 14, 16, 0.78) 100%
+  );
+  backdrop-filter: blur(36px) saturate(165%) brightness(0.88);
+  -webkit-backdrop-filter: blur(36px) saturate(165%) brightness(0.88);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.26),
+    inset 0 -12px 28px rgba(0, 0, 0, 0.35),
+    0 40px 100px -20px rgba(0, 0, 0, 0.8);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  animation: studioExpand 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes studioExpand {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.vp-studio__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.vp-studio__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.85rem 0.4rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ede9e3;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  outline: none;
+}
+
+.vp-studio__back:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.vp-studio__badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  opacity: 0.52;
+  text-transform: uppercase;
+}
+
+.vp-studio__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+@media (min-width: 820px) {
+  .vp-studio__grid {
+    grid-template-columns: clamp(240px, 32%, 320px) 1fr;
+    gap: 2.5rem;
+  }
+}
+
+.vp-studio__art {
+  width: min(62vw, 240px);
+  margin: 0 auto;
+  aspect-ratio: 1 / 1;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.65);
+}
+
+@media (min-width: 820px) {
+  .vp-studio__art {
+    width: 100%;
+    margin: 0;
+  }
+}
+
+.vp-studio__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.vp-studio__console {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  min-width: 0;
+}
+
+.vp-studio__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.vp-studio__title {
+  font-family: 'Roxborough CF', Georgia, serif;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin: 0;
+}
+
+.vp-studio__mood {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.5;
+}
+
+/* ─── 2-Bar Living Engraved Sheet Music Stage ─── */
+.composer-staff-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.composer-treble-clef {
+  font-family: 'Apple Symbols', 'Segoe UI Symbol', 'Noto Music', 'Bravura', Georgia, serif;
+  font-size: 2.45rem;
+  line-height: 1;
+  color: #ede9e3;
+  opacity: 0.62;
+  margin-right: -4px;
+  padding-top: 2px;
+  pointer-events: none;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.composer-score-stage {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 82px;
+}
+
+.composer-strings-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ─── Scrub Timeline & Transport ─── */
+.ln-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.ln-scrub {
+  position: relative;
+  width: 100%;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ln-scrub::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.ln-scrub__fill {
+  position: relative;
+  height: 2px;
+  border-radius: 2px;
+  background: #ffffff;
+  transition: width 0.08s linear;
+}
+
+.ln-timestamps {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.45);
+  font-variant-numeric: tabular-nums;
+}
+
+.ln-controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+@media (min-width: 820px) {
+  .ln-controls-bar {
+    justify-content: space-between;
+  }
+}
+
+.ln-transport {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ln-ctrl-btn {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  opacity: 0.6;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ln-ctrl-btn:hover {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.ln-ctrl-btn--sm {
+  width: 30px;
+  height: 30px;
+}
+
+.ln-play-circle {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.2s ease,
+              color 0.2s ease;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ln-play-circle:hover {
+  transform: scale(1.06);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.ln-play-circle.is-playing {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #060607;
+}
+
+.ln-volume {
+  display: none;
+}
+
+@media (min-width: 820px) {
+  .ln-volume {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+}
+
+.ln-volume__slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 80px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+.ln-volume__slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ffffff;
+  cursor: pointer;
+}

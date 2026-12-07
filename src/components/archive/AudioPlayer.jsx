@@ -49,7 +49,7 @@ const AudioPlayer = () => {
   const sourceRef      = useRef(null);
   const progressRef    = useRef(null);
   const sectionRef     = useRef(null);
-  const miniProgressRef = useRef(null);
+  const _miniProgressRef = useRef(null);
 
   const currentTrack = tracks[currentIdx];
 
@@ -84,6 +84,8 @@ const AudioPlayer = () => {
   }, []);
 
   // ─── Waveform draw loop (logarithmic freq map) ───
+  const drawWaveRef = useRef(null);
+
   const drawWave = useCallback(() => {
     if (!analyserRef.current || !isPlaying) return;
     const bufferLength = analyserRef.current.frequencyBinCount;
@@ -105,15 +107,20 @@ const AudioPlayer = () => {
       return Math.max(0.06, val);
     });
     setWaveData(newData);
-    animRef.current = requestAnimationFrame(drawWave);
+    if (drawWaveRef.current) {
+      animRef.current = requestAnimationFrame(drawWaveRef.current);
+    }
   }, [isPlaying]);
+
+  useEffect(() => {
+    drawWaveRef.current = drawWave;
+  }, [drawWave]);
 
   useEffect(() => {
     if (isPlaying) {
       animRef.current = requestAnimationFrame(drawWave);
     } else {
       cancelAnimationFrame(animRef.current);
-      setWaveData(prev => prev.map(() => 0.08));
     }
     return () => cancelAnimationFrame(animRef.current);
   }, [isPlaying, drawWave]);

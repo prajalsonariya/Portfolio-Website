@@ -1,0 +1,177 @@
+/* ==========================================================================
+   THE FRACTURED MIRROR PORTAL (v2)
+   Monochrome Obsidian Void · Smooth 750ms Luminescence Transition
+   ========================================================================== */
+
+.portal-fracture {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background-color: #080809;
+  color: #ede9e3;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.8rem, 4vw, 3.5rem);
+  box-sizing: border-box;
+  transition: background-color 0.75s cubic-bezier(0.2, 0.8, 0.2, 1),
+              color 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
+  user-select: none;
+}
+
+.portal-fracture__canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ─── Gentle Atmosphere Shift on Hover ─── */
+.portal-fracture--hover-composer {
+  background-color: #060607;
+}
+
+.portal-fracture--hover-technologist {
+  background-color: #090a0d;
+}
+
+.portal-fracture--hover-entrepreneur {
+  /* Eye-Safe Slow Daylight Bone Transition */
+  background-color: #ede9e3;
+  color: #0a0a0a;
+}
+
+.portal-fracture--hover-chronicler {
+  background-color: #121110;
+}
+
+/* ─── Top Monogram ─── */
+.portal-fracture__top {
+  position: relative;
+  z-index: 2;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  opacity: 0.45;
+}
+
+/* ─── Centerpiece ─── */
+.portal-fracture__center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2rem, 5vw, 4rem);
+  text-align: center;
+}
+
+.portal-fracture__title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(2.4rem, 7vw, 6.4rem);
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin: 0;
+  transition: font-family 0.25s ease, font-weight 0.25s ease, letter-spacing 0.25s ease;
+}
+
+.portal-fracture--hover-composer .portal-fracture__title {
+  font-family: 'Roxborough CF', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.portal-fracture--hover-technologist .portal-fracture__title {
+  font-family: 'DM Mono', monospace;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+
+.portal-fracture--hover-entrepreneur .portal-fracture__title {
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+
+.portal-fracture--hover-chronicler .portal-fracture__title {
+  font-family: 'Roxborough CF', Georgia, serif;
+  font-weight: 300;
+}
+
+/* ─── The 4 Alter Nav Words ─── */
+.portal-fracture__alters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(1.2rem, 4vw, 3.5rem);
+}
+
+.portal-fracture__alter-btn {
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.5rem 0.8rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(0.95rem, 1.8vw, 1.35rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
+}
+
+.alter-btn__roman {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65em;
+  opacity: 0.45;
+}
+
+.alter-btn__name {
+  font-weight: 400;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+/* Halden Dimming Physics */
+.portal-fracture__alter-btn.is-dimmed {
+  opacity: 0.15;
+  transform: scale(0.97);
+}
+
+.portal-fracture__alter-btn.is-active {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+.portal-fracture__alter-btn.is-active .alter-btn__name {
+  border-bottom-color: currentColor;
+}
+
+/* ─── Bottom Footer ─── */
+.portal-fracture__footer {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  font-family: 'DM Mono', monospace;
+  font-size: clamp(0.72rem, 1.1vw, 0.82rem);
+  letter-spacing: 0.08em;
+  opacity: 0.4;
+  min-height: 1.5rem;
+}
+
+@media (max-width: 640px) {
+  .portal-fracture__alters {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}

@@ -1,0 +1,137 @@
+/* ==========================================================================
+   WHISPER COMPASS
+   Ultra-minimalist floating navigation pill with adaptive obsidian / daylight styles
+   ========================================================================== */
+
+.whisper-compass {
+  position: fixed;
+  bottom: clamp(1.2rem, 3vw, 2.2rem);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 90;
+  pointer-events: auto;
+  user-select: none;
+}
+
+.whisper-compass__pill {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: rgba(7, 8, 9, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(237, 233, 227, 0.14);
+  padding: 0.35rem 0.6rem;
+  border-radius: 9999px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ─── Daylight Inversion for World III (The Entrepreneur) ─── */
+.whisper-compass--light .whisper-compass__pill {
+  background: rgba(237, 233, 227, 0.92);
+  border-color: rgba(10, 10, 10, 0.25);
+  box-shadow: 0 8px 32px rgba(10, 10, 10, 0.15);
+}
+
+.whisper-compass__btn {
+  background: transparent;
+  border: none;
+  color: #ede9e3;
+  opacity: 0.45;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  padding: 0.35rem 0.7rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
+}
+
+.whisper-compass--light .whisper-compass__btn {
+  color: #0a0a0a;
+}
+
+.compass-roman {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.8em;
+  opacity: 0.55;
+}
+
+.compass-label {
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.whisper-compass__btn:hover {
+  opacity: 0.85;
+}
+
+.whisper-compass__btn.is-active {
+  opacity: 1;
+  background: rgba(237, 233, 227, 0.12);
+}
+
+.whisper-compass--light .whisper-compass__btn.is-active {
+  background: #0a0a0a;
+  color: #ede9e3;
+}
+
+.whisper-compass__divider {
+  width: 1px;
+  height: 14px;
+  background: rgba(237, 233, 227, 0.15);
+  margin: 0 0.3rem;
+}
+
+.whisper-compass--light .whisper-compass__divider {
+  background: rgba(10, 10, 10, 0.18);
+}
+
+/* ─── Audio Toggle Button ─── */
+.whisper-compass__audio-toggle {
+  background: transparent;
+  border: none;
+  color: #ede9e3;
+  opacity: 0.6;
+  cursor: pointer;
+  padding: 0.35rem 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  position: relative;
+  transition: opacity 0.2s ease;
+  outline: none;
+}
+
+.whisper-compass--light .whisper-compass__audio-toggle {
+  color: #0a0a0a;
+}
+
+.whisper-compass__audio-toggle:hover {
+  opacity: 1;
+}
+
+.audio-indicator-pulse {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ede9e3;
+}
+
+.whisper-compass--light .audio-indicator-pulse {
+  background: #0a0a0a;
+}
+
+@media (max-width: 640px) {
+  .compass-label {
+    display: none;
+  }
+  .whisper-compass__btn {
+    padding: 0.35rem 0.5rem;
+  }
+}

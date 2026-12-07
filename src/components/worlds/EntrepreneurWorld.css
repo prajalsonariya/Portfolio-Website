@@ -1,0 +1,222 @@
+/* ==========================================================================
+   CHAPTER III — THE ENTREPRENEUR (Daylight Editorial Monograph)
+   Inherits smooth 1000ms Dawn Fade from .mind-canvas
+   ========================================================================== */
+
+.world-entrepreneur {
+  position: relative;
+  min-height: 100vh;
+  padding: clamp(6rem, 12vh, 10rem) clamp(1.5rem, 5vw, 5rem);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+}
+
+.world-entrepreneur__inner {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.world-entrepreneur__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 2px solid currentColor;
+  padding-bottom: 1.2rem;
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+.ent-head-left {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.ent-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  opacity: 0.5;
+}
+
+.world-entrepreneur__heading {
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(2rem, 4.5vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.ent-edition {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  opacity: 0.55;
+}
+
+/* ─── Monumental Ledger ─── */
+.monograph-ledger {
+  display: flex;
+  flex-direction: column;
+}
+
+.monograph-row {
+  border-bottom: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  padding: clamp(2rem, 4vw, 3rem) 0;
+  transition: border-color 0.25s ease;
+}
+
+.monograph-row.is-open {
+  border-bottom-color: currentColor;
+}
+
+.monograph-row__summary {
+  display: grid;
+  grid-template-columns: 260px 1fr auto;
+  align-items: baseline;
+  gap: 2rem;
+  cursor: pointer;
+  outline: none;
+}
+
+.monograph-metric {
+  display: flex;
+  flex-direction: column;
+}
+
+.monograph-metric__val {
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(3.2rem, 6.8vw, 5.6rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.92;
+}
+
+.monograph-metric__lbl {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  opacity: 0.5;
+  margin-top: 0.5rem;
+}
+
+.monograph-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.monograph-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+.monograph-role {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+
+.audio-trace-bleed {
+  width: 96px;
+  height: 20px;
+  opacity: 0.22;
+  align-self: center;
+}
+
+/* ─── Unfolded 3-Fragment Strip ─── */
+.monograph-row__fragments {
+  margin-top: 2rem;
+  padding-top: 1.4rem;
+  padding-left: calc(260px + 2rem);
+  border-top: 1px dashed color-mix(in srgb, currentColor 20%, transparent);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.fragment-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.fragment-k {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  opacity: 0.45;
+  font-weight: 600;
+}
+
+.fragment-v {
+  font-size: 0.88rem;
+  line-height: 1.45;
+  opacity: 0.9;
+}
+
+/* ─── Footer ─── */
+.world-entrepreneur__foot {
+  margin-top: 3rem;
+  padding-top: 1.4rem;
+  border-top: 2px solid currentColor;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+}
+
+.ent-foot-tag {
+  opacity: 0.55;
+}
+
+.ent-foot-links {
+  display: flex;
+  gap: 1.2rem;
+}
+
+.ent-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  text-transform: uppercase;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.ent-link:hover {
+  opacity: 1;
+}
+
+@media (max-width: 1023px) {
+  .world-entrepreneur {
+    padding-top: 5.75rem;
+    align-items: flex-start;
+  }
+  .world-entrepreneur__head {
+    display: none;
+  }
+}
+
+@media (max-width: 820px) {
+  .monograph-row__summary {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .monograph-row__fragments {
+    padding-left: 0;
+    grid-template-columns: 1fr;
+  }
+  .audio-trace-bleed {
+    display: none;
+  }
+}
